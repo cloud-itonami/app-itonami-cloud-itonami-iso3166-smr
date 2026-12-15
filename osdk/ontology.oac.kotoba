@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-smr
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.smrmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-smr")
+  (:iri-base "https://itonami.cloud/ns/smr-market-entry-compliance#")
+
+  (class :smr-market-entry-compliance/ProcurementEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:smr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :smr-market-entry-compliance/entityId)
+    (:required [:smr-market-entry-compliance/entityId :smr-market-entry-compliance/contractingBodyCode :smr-market-entry-compliance/procedureType :smr-market-entry-compliance/estimatedValueSmc :smr-market-entry-compliance/noticePublishedAt :smr-market-entry-compliance/awardDecisionAt :smr-market-entry-compliance/isArchived])
+    (:invariant "Every compliance check result must be produced by the Market-Entry Compliance Governor and sealed behind the independent governor contract;")
+    (:meaning "governor"))
+
+  (class :smr-market-entry-compliance/BidderEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:smr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :smr-market-entry-compliance/entityId)
+    (:required [:smr-market-entry-compliance/entityId :smr-market-entry-compliance/legalFormCode :smr-market-entry-compliance/registrationNumber :smr-market-entry-compliance/codiceOperatoreEconomico :smr-market-entry-compliance/isNonResident :smr-market-entry-compliance/smTaxAddressEstablished :smr-market-entry-compliance/incorporatedAt])
+    (:invariant "A non-resident awarded bidder must have established BOTH the San Marino tax address for service AND the Legge 7/1961 Art.52 industrial-licen")
+    (:meaning "invariant"))
+
+  (class :smr-market-entry-compliance/BusinessLicenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:smr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :smr-market-entry-compliance/entityId)
+    (:required [:smr-market-entry-compliance/entityId :smr-market-entry-compliance/licenceNumber :smr-market-entry-compliance/licenceCategory :smr-market-entry-compliance/issuedAt :smr-market-entry-compliance/expiresAt :smr-market-entry-compliance/industrialLicenceRef :smr-market-entry-compliance/isRevoked])
+    (:invariant "Business licences for legal persons follow a confirmed sequential two-act model per Legge 129/2010 Art.8; no licence may be issued before th")
+    (:meaning "process-model"))
+
+  (class :smr-market-entry-compliance/ComplianceCheckResult
+    (:extends [:kotoba/Resource])
+    (:implements [:smr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :smr-market-entry-compliance/entityId)
+    (:required [:smr-market-entry-compliance/entityId :smr-market-entry-compliance/checkCode :smr-market-entry-compliance/checkStatus :smr-market-entry-compliance/evidenceRefs :smr-market-entry-compliance/evaluatedAt :smr-market-entry-compliance/isFlagshipCheck])
+    (:invariant "Once a GovernorAuditEntry is sealed (isImmutable = true), no subsequent action may modify its decisionCode, rationaleText, or recordedAt fie")
+    (:meaning "audit-boundary"))
+
+  (class :smr-market-entry-compliance/StatutoryObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:smr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :smr-market-entry-compliance/entityId)
+    (:required [:smr-market-entry-compliance/entityId :smr-market-entry-compliance/statuteReference :smr-market-entry-compliance/obligationType :smr-market-entry-compliance/deadlineAt :smr-market-entry-compliance/isDischarged :smr-market-entry-compliance/dischargedAt])
+    (:invariant "Every ComplianceCheckResult and StatutoryObligation must cite a specific statutory reference (Legge number and article) as evidence basis; g")
+    (:meaning "evidence-link"))
+
+  (class :smr-market-entry-compliance/GovernorAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:smr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :smr-market-entry-compliance/entityId)
+    (:required [:smr-market-entry-compliance/entityId :smr-market-entry-compliance/actorId :smr-market-entry-compliance/decisionCode :smr-market-entry-compliance/rationaleText :smr-market-entry-compliance/recordedAt :smr-market-entry-compliance/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a governor decision or action taken on a compliance case."))
+
+  (relation :smr-market-entry-compliance/engagementHasBidder
+    (:from :smr-market-entry-compliance/ProcurementEngagement)
+    (:to :smr-market-entry-compliance/BidderEntity)
+    (:foreign-key :smr-market-entry-compliance/entityId))
+
+  (relation :smr-market-entry-compliance/bidderHoldsLicence
+    (:from :smr-market-entry-compliance/BidderEntity)
+    (:to :smr-market-entry-compliance/BusinessLicenceRecord)
+    (:foreign-key :smr-market-entry-compliance/entityId))
+
+  (relation :smr-market-entry-compliance/engagementTriggersCheck
+    (:from :smr-market-entry-compliance/ProcurementEngagement)
+    (:to :smr-market-entry-compliance/ComplianceCheckResult)
+    (:foreign-key :smr-market-entry-compliance/entityId))
+
+  (relation :smr-market-entry-compliance/bidderCarriesObligation
+    (:from :smr-market-entry-compliance/BidderEntity)
+    (:to :smr-market-entry-compliance/StatutoryObligation)
+    (:foreign-key :smr-market-entry-compliance/entityId))
+
+  (relation :smr-market-entry-compliance/checkProducesAuditEntry
+    (:from :smr-market-entry-compliance/ComplianceCheckResult)
+    (:to :smr-market-entry-compliance/GovernorAuditEntry)
+    (:foreign-key :smr-market-entry-compliance/entityId))
+
+  (action :smr-market-entry-compliance/register-bidder-entity
+    (:target :smr-market-entry-compliance/BidderEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new bidder entity record with Registro delle Società registration and Codice Operatore Economico assignment."))
+
+  (action :smr-market-entry-compliance/evaluate-compliance-check
+    (:target :smr-market-entry-compliance/ComplianceCheckResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a single governor check against a bidder entity within an active procurement engagement and record the result."))
+
+  (action :smr-market-entry-compliance/issue-business-licence
+    (:target :smr-market-entry-compliance/BusinessLicenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a business-operating licence under Legge 129/2010 following the sequential two-act model for legal persons."))
+
+  (action :smr-market-entry-compliance/discharge-statutory-obligation
+    (:target :smr-market-entry-compliance/StatutoryObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a statutory obligation as discharged and record the discharge timestamp."))
+
+  (action :smr-market-entry-compliance/seal-audit-entry
+    (:target :smr-market-entry-compliance/GovernorAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seal a governor audit entry in the immutable audit ledger, preventing further modification."))
+
+)
