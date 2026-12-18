@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementEngagement } from './ProcurementEngagement.js';
-import type { BusinessLicenceRecord } from './BusinessLicenceRecord.js';
-import type { StatutoryObligation } from './StatutoryObligation.js';
+import type { Iso3166SmrSchemeEntry } from './Iso3166SmrSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BidderEntity {
+export namespace Iso3166SmrReceipt {
   export type PropertyKeys =
-    | 'codiceOperatoreEconomico'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'incorporatedAt'
-    | 'isNonResident'
-    | 'legalFormCode'
-    | 'registrationNumber'
-    | 'smTaxAddressEstablished'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly engagement: $SingleLinkAccessor<ProcurementEngagement>;
-    readonly licenceRecords: BusinessLicenceRecord.ObjectSet;
-    readonly obligations: StatutoryObligation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166SmrSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CodiceOperatoreEconomico'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly codiceOperatoreEconomico: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +58,6 @@ export namespace BidderEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,33 +70,39 @@ export namespace BidderEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IncorporatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly incorporatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsNonResident'
+     *   display name: 'ReceiptId'
      */
-    readonly isNonResident: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LegalFormCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly legalFormCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationNumber'
+     *   display name: 'RootCid'
      */
-    readonly registrationNumber: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SmTaxAddressEstablished'
+     *   display name: 'SchemeEntryId'
      */
-    readonly smTaxAddressEstablished: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace BidderEntity {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BidderEntity, BidderEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166SmrReceipt, Iso3166SmrReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BidderEntity.Props = keyof BidderEntity.Props,
-  > = $Osdk.Instance<BidderEntity, OPTIONS, K>;
+    K extends keyof Iso3166SmrReceipt.Props = keyof Iso3166SmrReceipt.Props,
+  > = $Osdk.Instance<Iso3166SmrReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BidderEntity.Props = keyof BidderEntity.Props,
+    K extends keyof Iso3166SmrReceipt.Props = keyof Iso3166SmrReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BidderEntity extends $ObjectTypeDefinition {
+export interface Iso3166SmrReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BidderEntity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166SmrReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BidderEntity.ObjectSet;
-    props: BidderEntity.Props;
-    linksType: BidderEntity.Links;
-    strictProps: BidderEntity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BidderEntity';
-    description: 'A legal person or natural person participating in a procurement engagement, tracked through registration, licensing, and tax-address obligations.';
-    displayName: 'Bidder Entity';
+    objectSet: Iso3166SmrReceipt.ObjectSet;
+    props: Iso3166SmrReceipt.Props;
+    linksType: Iso3166SmrReceipt.Links;
+    strictProps: Iso3166SmrReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166SmrReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-SMR.';
+    displayName: 'ISO3166-SMR Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface BidderEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagement: $ObjectMetadata.Link<ProcurementEngagement, false>;
-      licenceRecords: $ObjectMetadata.Link<BusinessLicenceRecord, true>;
-      obligations: $ObjectMetadata.Link<StatutoryObligation, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166SmrSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CodiceOperatoreEconomico'
+       *   display name: 'CanonicalTargetId'
        */
-      codiceOperatoreEconomico: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface BidderEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,33 +205,39 @@ export interface BidderEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncorporatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      incorporatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsNonResident'
+       *   display name: 'ReceiptId'
        */
-      isNonResident: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalFormCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      legalFormCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationNumber'
+       *   display name: 'RootCid'
        */
-      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SmTaxAddressEstablished'
+       *   display name: 'SchemeEntryId'
        */
-      smTaxAddressEstablished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface BidderEntity extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BidderEntity';
+    rid: 'ri.Iso3166SmrReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BidderEntity = {
+export const Iso3166SmrReceipt = {
   type: 'object',
-  apiName: 'BidderEntity',
+  apiName: 'Iso3166SmrReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BidderEntity',
+    rid: 'ri.Iso3166SmrReceipt',
   },
-} satisfies BidderEntity & { internalDoNotUseMetadata: { rid: string } } as BidderEntity;
+} satisfies Iso3166SmrReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166SmrReceipt;
